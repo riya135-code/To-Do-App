@@ -4,8 +4,10 @@ function Stats({ tasks }) {
     const completed = tasks.filter(
         (task) => task.completed
     ).length;
+
     const pending = total - completed;
-    const Stats = [
+
+    const stats = [
         {
             title: "COMPLETED",
             number: completed,
@@ -13,29 +15,29 @@ function Stats({ tasks }) {
         },
         {
             title: "TOTAL",
-            number: "total",
+            number: total,
             style: "total"
         },
         {
             title: "PENDING",
-            number: "pending",
+            number: pending,
             style: "pending"
         }
     ];
 
     return (
         <section className="stats-container">
-            {Stats.map((item, index) => (
-                <div className={'stat-card ${item.style}'}
+            {stats.map((item, index) => (
+                <div
+                    className={`stat-card ${item.style}`}
                     key={index}
                 >
-
                     <p>{item.title}</p>
                     <h2>{item.number}</h2>
                 </div>
             ))}
-
         </section>
     );
 }
+
 export default Stats;
